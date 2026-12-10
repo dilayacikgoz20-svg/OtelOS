@@ -206,4 +206,5 @@ def rapor():
     return jsonify(toplam=toplam,doluluk=round(100*sayilar.get('Dolu',0)/toplam,1) if toplam else 0,gelir=gelir,aktif=aktif,sayilar=sayilar,rezervasyonlar=rezerv,log=log,odemeler=odemeler)
 
 init_db()
-if __name__=='__main__': app.run(host='127.0.0.1',port=5000,debug=False)
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)
