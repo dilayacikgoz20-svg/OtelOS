@@ -73,8 +73,12 @@ class LocalApp:
                     size = int(self.headers.get('Content-Length','0'))
                     if size < 0 or size > 65536:
                         self.send_error(413); return
-                    if method == 'POST' and self.headers.get('Origin') not in (None, 'http://'+self.headers.get('Host','')):
-                        result = jsonify(hata='Geçersiz istek kaynağı.'), 403
+                   if method == 'POST' and self.headers.get('Origin') not in (
+    None,
+    'http://' + self.headers.get('Host', ''),
+    'https://' + self.headers.get('Host', ''),
+    'https://otelos.onrender.com'
+):
                     else:
                         _local.request = Request({k:v[-1] for k,v in parse_qs(url.query).items()},self.rfile.read(size) if size else b'')
                         result = None
